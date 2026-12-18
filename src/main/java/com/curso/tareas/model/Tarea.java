@@ -1,35 +1,21 @@
 package com.curso.tareas.model;
 
-public class Tarea {
-
-    private final Long id;
-    private final String tarea;
-    private boolean hecha;
+public record Tarea (Long id, String tarea, boolean hecha) {
 
     public Tarea(Long id, String tarea) {
-        this.id = id;
-        this.tarea = tarea;
-        this.hecha = false;
+        this(id, tarea, false);
     }
 
-    public Long getId() {
-        return id;
+    public Tarea completada(){
+        return new Tarea(id, tarea, true);
     }
 
-    public String getTarea() {
-        return tarea;
-    }
-
-    public boolean isHecha() {
-        return hecha;
-    }
-
-    public void completar() {
-        hecha = true;
+    public Tarea conId(Long nuevoId){
+        return new Tarea(nuevoId, tarea, hecha);
     }
 
     @Override
     public String toString() {
-        return (hecha ? "[X] " : "[ ]") + id + " - " + tarea;
+        return (hecha ? "[X] " : "[ ] ") + id + " - " + tarea;
     }
 }
