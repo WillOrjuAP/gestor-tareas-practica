@@ -10,15 +10,73 @@ public class Main {
 
     private static final Scanner scanner = new Scanner(System.in);
 
-    public static void main(String[] args) {
-        System.out.println("=== Gestor de tareas ===");
-        System.out.println("1. Agregar tarea");
-        System.out.println("2. Listar tareas");
-        System.out.println("0. Salir");
+    private static final String[] tareas = new String[10];
+    private static int cantidad = 0;
 
-        // EJERCICIO 1: repetir el menú con un do-while y resolver cada opción con un switch
-        int opcion = leerEntero("Elegí una opción: ");
-        System.out.println("Elegiste la opción " + opcion);
+    public static void main(String[] args) {
+
+
+        int opcion;
+        do {
+            System.out.println();
+            System.out.println("=== Gestor de tareas de Will");
+            System.out.println("1. Agregar Tarea");
+            System.out.println("2. Listar Tareas");
+            System.out.println("0. Salir");
+            opcion = leerEntero("Elige una opción: ");
+
+            switch (opcion) {
+                case 1:
+                    agregarTarea();
+                    break;
+                case 2:
+                    listarTareas();
+                    break;
+                case 0:
+                    System.out.println("¡Hasta luego!");
+                    break;
+                default:
+                    System.out.println("Opción inválida");
+            }
+
+
+        } while (opcion != 0);
+    }
+
+    private static void mostrarMenu(){
+        System.out.println(); //Salto para visualizar mejor
+        System.out.println("=== Gestor de tareas de Will");
+        System.out.println("1. Agregar Tarea");
+        System.out.println("2. Listar Tareas");
+        System.out.println("0. Salir");
+    }
+
+    private static void agregarTarea() {
+        System.out.println(); //Salto para visualizar mejor
+        String tarea = leerTexto("Nueva Tarea: ");
+        agregarTarea(tarea);
+    }
+
+    private static void agregarTarea(String tarea) {
+        if (cantidad == tareas.length) {
+            System.out.println("NO entran más tareas :(");
+        } else if (tarea.isEmpty()) {
+            System.out.println("La tarea NO puede estar vacía. Por favor corrige...");
+        } else {
+            tareas[cantidad] = tarea;
+            cantidad++;
+            System.out.println("¡Tarea agregada!");
+        }
+    }
+
+    private static void listarTareas(){
+        System.out.println(); //Salto para visualizar mejor
+        if (cantidad == 0) {
+            System.out.println("No hay tareas. Agrega algunas...");
+        }
+        for (int i = 0; i < cantidad; i++) {
+            System.out.println((i + 1) + "." + tareas[i]);
+        }
     }
 
     // ------------------------------------------------------------------
