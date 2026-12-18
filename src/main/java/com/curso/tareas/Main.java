@@ -1,7 +1,8 @@
 package com.curso.tareas;
 
 import com.curso.tareas.model.Tarea;
-import com.curso.tareas.repository.TareaRepositoryEnMemoria;
+import com.curso.tareas.repository.TareaRepositoryArchivo;
+import java.nio.file.Path;
 import com.curso.tareas.service.TareaNoEncontradaException;
 import com.curso.tareas.service.TareaService;
 
@@ -25,7 +26,7 @@ public class Main {
 
     private static final Scanner scanner = new Scanner(System.in);
 
-    private static final TareaService service = new TareaService(new TareaRepositoryEnMemoria());
+    private static final TareaService service = new TareaService(new TareaRepositoryArchivo(Path.of("tareas.csv")));
 
     public static void main(String[] args) {
 
